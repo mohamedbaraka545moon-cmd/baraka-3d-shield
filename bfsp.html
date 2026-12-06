@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BFSP V2.1 — نظام التشفير السيادي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #111;
+            --gold: #D4AF37;
+            --gold-dark: #B8860B;
+            --bg: #0a0a0a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(ellipse at top, #1a1a1a 0%, #000 100%);
+            color: #f0f0f0;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .hero {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3em;
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+        .hero .tagline {
+            font-size: 1.2em;
+            color: #888;
+            margin-bottom: 30px;
+        }
+        .hero .badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .badge {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .cta-btn {
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .cta-primary {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--black);
+            box-shadow: 0 5px 30px rgba(212, 175, 55, 0.4);
+        }
+        .cta-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(212, 175, 55, 0.6); }
+        .cta-secondary {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+        .cta-secondary:hover { background: rgba(212, 175, 55, 0.1); }
+        
+        .features {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        .features h2 {
+            text-align: center;
+            font-family: 'Amiri', serif;
+            font-size: 2em;
+            color: var(--gold);
+            margin-bottom: 40px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .feature-card {
+            background: var(--black);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+        .feature-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.2);
+        }
+        .feature-icon { font-size: 2.5em; margin-bottom: 15px; }
+        .feature-card h3 {
+            color: var(--gold);
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        .feature-card p { color: #aaa; font-size: 0.95em; }
+        
+        .stats-section {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 40px 20px;
+            background: var(--black);
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+        }
+        .stat-box .number {
+            font-size: 2.5em;
+            color: var(--gold);
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+        .stat-box .label { color: #888; margin-top: 5px; }
+        
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            border-top: 1px solid #333;
+            margin-top: 60px;
+        }
+        .footer a { color: var(--gold); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <h1>BFSP V2.1</h1>
+    <p class="tagline">نظام التشفير السيادي القائم على المساحة المحرمة</p>
+    
+    <div class="badges">
+        <span class="badge">🛡️ مساحة مفاتيح 2^130</span>
+        <span class="badge">🔐 AES-256-GCM</span>
+        <span class="badge">⚡ PBKDF2 (100K iterations)</span>
+        <span class="badge">🧂 Salt عشوائي</span>
+        <span class="badge">📱 يعمل بدون خادم</span>
+    </div>
+    
+    <div class="cta-buttons">
+        <a href="vault_v2.1.html" class="cta-btn cta-primary">🔓 جرّب الخزنة الآن</a>
+        <a href="attack_simulator.html" class="cta-btn cta-secondary">🗡️ شاهد محاكي الهجوم</a>
+    </div>
+</section>
+
+<section class="features">
+    <h2>🎯 لماذا BFSP V2.1؟</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🔬</div>
+            <h3>أساس رياضي صارم</h3>
+            <p>مبني على معادلة بركة التحليلية ومبرهنة ويلسون. المساحة المحرمة تثبت استحالة التصادم (R=0).</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>أمان سيادي</h3>
+            <p>مساحة المفاتيح 2^130. كسر المفتاح يحتاج 10^22 سنة — يتجاوز عمر الكون بملايين المرات.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>خصوصية مطلقة</h3>
+            <p>جميع العمليات تُنفذ داخل المتصفح. لا يتم رفع أي بيانات لأي خادم. صفر تسريب.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📖</div>
+            <h3>شفافية كاملة</h3>
+            <p>الكود مفتوح، والبحث العلمي منشور على Zenodo. أي شخص يستطيع التحقق من الأمان.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3>سهل الاستخدام</h3>
+            <p>اسحب الملف، اكتب كلمة المرور، اضغط زر. لا تثبيت، لا تسجيل، لا تعقيد.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3>يعمل في أي مكان</h3>
+            <p>بدون اعتماد على خوادم أو شبكات. يمكن استخدامه على الإنترنت أو على قرص محلي.</p>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="number">2<sup>130</sup></div>
+            <div class="label">مساحة المفاتيح</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">10<sup>22</sup></div>
+            <div class="label">سنة لكسر المفتاح</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">100K</div>
+            <div class="label">تكرار PBKDF2</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">0</div>
+            <div class="label">بيانات مُرسلة للخادم</div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>© 2026 الأستاذ / محمد عيد عبد العليم بركة — جميع الحقوق محفوظة</p>
+    <p style="margin-top: 15px;">
+        <a href="https://doi.org/10.5281/zenodo.24853448">📄 البحث العلمي على Zenodo</a> — 
+        <a href="https://orcid.org/0009-0006-4478-0450">🆔 ORCID</a>
+    </p>
+</footer>
+
+</body>
+</html>
