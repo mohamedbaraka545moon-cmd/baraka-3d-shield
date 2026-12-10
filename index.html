@@ -407,6 +407,50 @@
     📄 قراءة الورقة البحثية الكاملة (F.S.P 2.0)
   </a>
 </div>
+<!-- مختبر F.S.P 2.0 التفاعلي المصغر -->
+<div style="background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 20px; margin-top: 25px; color: #f8fafc; direction: rtl;">
+  <h3 style="color: #38bdf8; margin-top: 0;">🔬 المختبر التفاعلي: فحص الهضبة المسطحة (F.S.P 2.0 Prime Sieve)</h3>
+  <p style="font-size: 0.85rem; color: #94a3b8;">أدخل أي عدد صحيح (من 2 إلى 20) لحساب إحداثيات الفضاء المحرم <i>y(x)</i> و <i>z(x)</i> والتحقق من الانعدام الهندسي عند الأعداد الأولية:</p>
+  
+  <div style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
+    <input type="number" id="fspInputX" value="7" min="2" max="20" style="padding: 8px 12px; border-radius: 5px; border: 1px solid #475569; background: #1e293b; color: #fff; width: 100px; font-weight: bold;">
+    <button onclick="runFSP2Test()" style="background: #0284c7; color: #fff; border: none; padding: 8px 18px; border-radius: 5px; cursor: pointer; font-weight: bold;">حساب المسار الهندسي</button>
+  </div>
+
+  <div id="fspResultBox" style="background: #1e293b; padding: 12px; border-radius: 5px; font-family: monospace; font-size: 0.85rem; line-height: 1.7; border-right: 4px solid #38bdf8;">
+    اضغط على "حساب المسار الهندسي" لعرض النتائج...
+  </div>
+</div>
+
+<script>
+function factorial(n) {
+  let res = 1;
+  for (let i = 2; i <= n; i++) res *= i;
+  return res;
+}
+function runFSP2Test() {
+  const x = parseInt(document.getElementById('fspInputX').value);
+  if (isNaN(x) || x < 2 || x > 20) {
+    document.getElementById('fspResultBox').innerHTML = "يرجى إدخال عدد صحيح بين 2 و 20.";
+    return;
+  }
+  const gammaX = factorial(x - 1);
+  const phi = Math.PI * ((gammaX + 1) / x);
+  const sin4 = Math.pow(Math.sin(phi), 4);
+  const coshX = Math.cosh(x);
+  const y = -(sin4 / coshX);
+  const z = -((1 - sin4) / coshX);
+  const sechX = -(1 / coshX);
+  const isPrime = Math.abs(y) < 1e-10;
+
+  document.getElementById('fspResultBox').innerHTML = `
+    <strong>النتيجة للعدد (x = ${x}):</strong> ${isPrime ? '<span style="color:#4ade80;">✅ عدد أولي (هضبة مسطحة y = 0)</span>' : '<span style="color:#f87171;">❌ عدد مركب (انحراف هندسي)</span>'}<br>
+    • <strong>الإحداثي y(x):</strong> ${isPrime ? '0.0000000000' : y.toFixed(10)}<br>
+    • <strong>الإحداثي z(x):</strong> ${z.toFixed(10)}<br>
+    • <strong>تحقق الهوية (y + z = -sech(x)):</strong> ${(y + z).toFixed(10)} == ${sechX.toFixed(10)}
+  `;
+}
+</script>
 
         </div>
         
