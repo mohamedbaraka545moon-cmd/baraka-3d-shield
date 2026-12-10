@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developing the Forbidden Space Paradigm (F.S.P 2.0)</title>
+<style>
+  body {
+    font-family: "Georgia", "Times New Roman", serif;
+    line-height: 1.7;
+    color: #1f2937;
+    background-color: #0b0f19;
+    margin: 0;
+    padding: 25px 15px;
+  }
+  .top-nav {
+    max-width: 880px;
+    margin: 0 auto 15px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .back-btn {
+    background-color: #1f2937;
+    color: #fbbf24;
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 1px solid #d97706;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 9.5pt;
+    font-weight: bold;
+  }
+  .back-btn:hover {
+    background-color: #d97706;
+    color: #111827;
+  }
+  .print-btn {
+    background-color: #d97706;
+    color: #111827;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 9.5pt;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 45px 55px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-radius: 6px;
+  }
+  .header-banner {
+    background-color: #111827;
+    color: #f9fafb;
+    padding: 32px 28px;
+    text-align: center;
+    border-bottom: 5px solid #d97706;
+    border-radius: 4px;
+    margin-bottom: 30px;
+  }
+  .header-banner h1 {
+    color: #fbbf24;
+    font-size: 21pt;
+    margin: 0 0 10px 0;
+    line-height: 1.3;
+  }
+  .header-banner .subtitle {
+    color: #e5e7eb;
+    font-size: 9.5pt;
+    letter-spacing: 0.8px;
+    margin: 0 0 16px 0;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .author-block {
+    border-top: 1px solid #374151;
+    padding-top: 12px;
+    margin-top: 12px;
+  }
+  .author-name {
+    color: #fbbf24;
+    font-size: 13pt;
+    font-weight: bold;
+    margin: 0 0 4px 0;
+    text-align: center;
+  }
+  .author-orcid {
+    color: #9ca3af;
+    font-size: 10pt;
+    margin: 0;
+    text-align: center;
+  }
+  .abstract-box {
+    background-color: #fffbeb;
+    border-left: 5px solid #d97706;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+    border-radius: 0 4px 4px 0;
+  }
+  .abstract-box h2 {
+    color: #b45309;
+    font-size: 13pt;
+    margin-top: 0;
+    margin-bottom: 8px;
+    border: none;
+    padding: 0;
+  }
+  h2 {
+    color: #111827;
+    font-size: 14.5pt;
+    border-bottom: 2px solid #d97706;
+    padding-bottom: 6px;
+    margin-top: 30px;
+    margin-bottom: 14px;
+  }
+  h3 {
+    color: #b45309;
+    font-size: 11.5pt;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+  p {
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+  ul, ol {
+    margin-bottom: 16px;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 8px;
+  }
+  .equation-block, .equation-grid {
+    background-color: #f8fafc;
+    border-left: 4px solid #374151;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 11.5pt;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .eq-row { margin: 8px 0; }
+  .frac {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 3px;
+  }
+  .frac > span { display: block; padding: 1px 5px; }
+  .frac span.bottom { border-top: 1px solid #1f2937; }
+  .theorem-box {
+    background-color: #fefce8;
+    border: 1px solid #fde68a;
+    border-left: 5px solid #d97706;
+    padding: 14px 18px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .theorem-title {
+    font-weight: bold;
+    color: #92400e;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .example-card {
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid #111827;
+    padding: 16px 20px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 9.5pt;
+  }
+  th {
+    background-color: #111827;
+    color: #fbbf24;
+    padding: 8px 10px;
+    text-align: center;
+    border: 1px solid #374151;
+  }
+  td {
+    padding: 7px 10px;
+    text-align: center;
+    border: 1px solid #d1d5db;
+  }
+  tr:nth-child(even) { background-color: #f3f4f6; }
+  code {
+    background-color: #f3f4f6;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: "Courier New", monospace;
+    font-size: 9.5pt;
+  }
+  .ref-list { font-size: 9.5pt; padding-left: 20px; }
+  .ref-list li { margin-bottom: 6px; text-align: left; }
+  .footer {
+    margin-top: 30px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 9pt;
+    color: #6b7280;
+    text-align: center;
+  }
+  @media print {
+    body { background-color: #ffffff; padding: 0; }
+    .top-nav { display: none; }
+    .container { box-shadow: none; padding: 15mm; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <a href="index.html" class="back-btn">&larr; Back to BARAKA-3D Shield</a>
+  <button onclick="window.print()" class="print-btn">Print / Save as PDF</button>
+</div>
+
+<div class="container">
+  <div class="header-banner">
+    <h1>Developing the Forbidden Space Paradigm (F.S.P 2.0)</h1>
+    <p class="subtitle">Towards Polynomial-Time Computational Determinism and Post-Quantum Cryptographic Security</p>
+    <div class="author-block">
+      <p class="author-name">Mohamed Eid Abdel Aleem Baraka</p>
+      <p class="author-orcid">Founder of F.S.P &nbsp;|&nbsp; ORCID: 0009-0006-4478-0450</p>
+    </div>
+  </div>
+
+  <div class="abstract-box">
+    <h2>Abstract</h2>
+    <p>
+      This research paper presents a structural and mathematical advancement of the <strong>Forbidden Space Paradigm (F.S.P)</strong>. While the initial version successfully formulated a continuous analytical prime sieve based on a generalization of Wilson's Theorem, it encountered fundamental challenges regarding the exponential computational complexity of the Gamma function &Gamma;(<i>x</i>), cryptographic entropy limitations (the 64-bit bottleneck), and the lack of explicit algebraic definitions for higher dimensions. The <strong>F.S.P 2.0</strong> model addresses these gaps across three core pillars: (1) replacing direct Gamma function evaluation with a modular logarithmic approximation (Modular Log-Gamma) to reduce computational complexity from <i>O</i>(<i>x</i> log <i>x</i>) to polynomial time, (2) formulating explicit algebraic equations for an orthogonal four-dimensional space achieving full entropy (2<sup>256</sup>) to resist Grover's quantum search algorithm, and (3) optimizing symbolic feature integration within Neuro-Symbolic Neural Networks (BNN) to minimize inference latency while preserving 100% interpretability.
+    </p>
+  </div>
+
+  <h2>1. Introduction &amp; Research Gap Analysis</h2>
+  <p>
+    The initial version of F.S.P established a geometric foundation for identifying prime numbers through the continuous trajectory equation:
+  </p>
+  <div class="equation-block">
+    <i>y</i>(<i>x</i>) = &minus;
+    <span class="frac">
+      <span>sin<sup>2<i>m</i></sup>( &pi; <span class="frac"><span>&Gamma;(<i>x</i>) + 1</span><span class="bottom"><i>x</i></span></span> )</span>
+      <span class="bottom">cosh(<i>x</i>)</span>
+    </span>
+    , &nbsp;&nbsp; <i>m</i> &ge; 2
+  </div>
+  <ol>
+    <li><strong>Computational Explosion:</strong> Evaluating &Gamma;(<i>x</i>) directly requires computing (<i>x</i> &minus; 1)!, consuming exponential resources at large cryptographic scales.</li>
+    <li><strong>Entropy Bottleneck:</strong> Truncating only the first 64 bits of SHA-512 bounds the effective key space to 2<sup>64</sup>, leaving it vulnerable to Grover's quantum search (2<sup>32</sup> complexity).</li>
+    <li><strong>Incomplete Four-Dimensional Structure:</strong> The original paper lacked explicit algebraic formulations for dimensions <i>w</i>(<i>x</i>) and <i>v</i>(<i>x</i>).</li>
+  </ol>
+
+  <h2>2. Advancement I: The Modular Master Equation</h2>
+  <div class="equation-block">
+    &Phi;<sub>mod</sub>(<i>x</i>) = &pi; &middot; [
+    <span class="frac">
+      <span>exp(ln &Gamma;(<i>x</i>)) + 1</span>
+      <span class="bottom"><i>x</i></span>
+    </span>
+    &nbsp;mod 2 ]
+  </div>
+  <div class="theorem-box">
+    <span class="theorem-title">Theorem 1.2 (Geometric Stability in the Modular Domain):</span>
+    Replacing &Phi;(<i>x</i>) with &Phi;<sub>mod</sub>(<i>x</i>) for <i>m</i> &ge; 2 preserves <i>y</i>'(<i>p</i>) = 0 and <i>y</i>''(<i>p</i>) = 0 at prime coordinates while reducing memory complexity from <i>O</i>(<i>x</i> log <i>x</i>) to <i>O</i>(log<sup>2</sup> <i>x</i>).
+  </div>
+
+  <h2>3. Advancement II: Complete 4D Architecture &amp; Post-Quantum Security (F.S.P Vault 2.0)</h2>
+  <div class="equation-grid">
+    <div class="eq-row">
+      <i>y</i>(<i>x</i>; <i>C</i>) = &minus; <span class="frac"><span>sin<sup>4</sup>(&Phi;)</span><span class="bottom">cosh(<i>x</i>)</span></span>
+      &nbsp;&nbsp;|&nbsp;&nbsp;
+      <i>z</i>(<i>x</i>; <i>C</i>) = &minus; <span class="frac"><span>1 &minus; sin<sup>4</sup>(&Phi;)</span><span class="bottom">cosh(<i>x</i>)</span></span>
+    </div>
+    <div class="eq-row">
+      <i>w</i>(<i>x</i>; <i>C</i>) = &minus; <span class="frac"><span>cos<sup>4</sup>(&Phi;)</span><span class="bottom">sinh(<i>x</i>) + cosh(<i>x</i>)</span></span>
+      &nbsp;&nbsp;|&nbsp;&nbsp;
+      <i>v</i>(<i>x</i>; <i>C</i>) = &minus; <span class="frac"><span>1 &minus; cos<sup>4</sup>(&Phi;)</span><span class="bottom">sinh(<i>x</i>) + cosh(<i>x</i>)</span></span>
+    </div>
+  </div>
+  <p>
+    <strong>Dual Invariant Manifold:</strong> Satisfies <i>y</i> + <i>z</i> = &minus;sech(<i>x</i>) and <i>w</i> + <i>v</i> = &minus;<i>e</i><sup>&minus;<i>x</i></sup>. Utilizing the full 512-bit SHA-512 output with 256-bit floating-point precision expands the key space to &ge; 2<sup>256</sup>, achieving <i>O</i>(2<sup>128</sup>) post-quantum security against Grover's algorithm alongside Argon2id memory-hard key stretching.
+  </p>
+
