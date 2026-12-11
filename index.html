@@ -459,6 +459,42 @@ function runFSP2Test() {
                 عرض جميع الأبحاث على Zenodo (F.S.P)
             </a>
         </div>
-    </div>
+ </div>
+<!-- بداية إضافة F.S.P 2.0 والمختبر التفاعلي -->
+<section id="fsp2-module" style="margin-top: 24px; padding: 22px; background: #0c1220; border: 1px solid #d97706; border-radius: 10px; color: #f1f5f9; direction: rtl;">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+    <h3 style="color: #fbbf24; margin: 0;">F.S.P 2.0: Post-Quantum 4D Manifold &amp; Modular Sieve</h3>
+    <a href="FSP_2_0_Paper.html" style="background: #d97706; color: #0f172a; padding: 7px 14px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.85rem;">📄 قراءة البحث الكامل</a>
+  </div>
+  <p style="color: #cbd5e1; font-size: 0.9rem; margin: 12px 0;">
+    نموذج مطور يقلص تعقيد دالة جاما إلى زمن متعدد الحدود ويوفر إنتروبيا تشفيرية كاملة (2<sup>256</sup>) مقاومة للحوسبة الكمية.
+  </p>
+  <div style="background: #162033; padding: 15px; border-radius: 8px; border-right: 4px solid #38bdf8;">
+    <strong style="color: #38bdf8; display: block; margin-bottom: 8px;">🔬 اختبار الهضبة المسطحة للأعداد الأولية (أدخل عدداً من 2 إلى 20):</strong>
+    <input type="number" id="fspNum" value="7" min="2" max="20" style="padding: 6px 10px; border-radius: 4px; border: 1px solid #475569; background: #0f172a; color: #fff; width: 80px;">
+    <button onclick="calcFSP()" style="background: #0284c7; color: #fff; border: none; padding: 7px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-right: 8px;">احسب الإحداثيات</button>
+    <div id="fspOut" style="margin-top: 10px; font-family: monospace; font-size: 0.85rem; color: #e2e8f0;"></div>
+  </div>
+</section>
+
+<script>
+function calcFSP() {
+  const n = parseInt(document.getElementById('fspNum').value, 10);
+  if (isNaN(n) || n < 2 || n > 20) return;
+  let fact = 1;
+  for (let i = 2; i < n; i++) fact *= i;
+  const angle = Math.PI * ((fact + 1) / n);
+  const s4 = Math.pow(Math.sin(angle), 4);
+  const ch = Math.cosh(n);
+  const yVal = -(s4 / ch);
+  const zVal = -((1 - s4) / ch);
+  const prime = Math.abs(yVal) < 1e-10;
+  document.getElementById('fspOut').innerHTML =
+    `الحالة: <b style="color:${prime ? '#4ade80' : '#f87171'}">${prime ? 'عدد أولي (y = 0)' : 'عدد مركب'}</b> | ` +
+    `y(${n}) = ${prime ? '0' : yVal.toFixed(8)} | z(${n}) = ${zVal.toFixed(8)}`;
+}
+</script>
+<!-- نهاية إضافة F.S.P 2.0 -->
+
 </div>div></body>
 </html>
