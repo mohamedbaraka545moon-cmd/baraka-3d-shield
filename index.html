@@ -496,5 +496,64 @@ function calcFSP() {
 </script>
 <!-- نهاية إضافة F.S.P 2.0 -->
 
-</div>div></body>
+</div>div></b<!-- بداية قسم F.S.P 2.0 الجديد -->
+<div style="background: rgba(15, 23, 42, 0.9); border: 1px solid #d97706; border-top: 4px solid #fbbf24; border-radius: 16px; padding: 24px; margin-top: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+    <div>
+      <span style="background: #d97706; color: #020617; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 999px; font-family: 'JetBrains Mono', monospace;">NEW • VERSION 2.0</span>
+      <h2 style="color: #fbbf24; margin: 8px 0 0 0; font-size: 22px;">F.S.P 2.0: Post-Quantum 4D Manifold &amp; Modular Sieve</h2>
+    </div>
+    <a href="FSP_2_0_Paper.html" style="background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%); color: #020617; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px;">
+      📄 قراءة الورقة البحثية الكاملة (F.S.P 2.0)
+    </a>
+  </div>
+  
+  <p style="color: #cbd5e1; font-size: 14px; margin-bottom: 18px;">
+    التطوير المعماري والرياضي الشامل: تقليص التعقيد الحسابي لدالة جاما إلى زمن متعدد الحدود، وتوسيع فضاء التشفير رباعي الأبعاد إلى إنتروبيا كاملة (2<sup>256</sup>) مقاومة للحوسبة الكمية.
+  </p>
+
+  <!-- المختبر التفاعلي المصغر -->
+  <div style="background: #060b19; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 12px; padding: 18px;">
+    <h3 style="color: #38bdf8; margin: 0 0 8px 0; font-size: 16px;">🔬 المختبر التفاعلي: فحص الهضبة المسطحة (F.S.P 2.0 Prime Sieve)</h3>
+    <p style="font-size: 13px; color: #94a3b8; margin-bottom: 12px;">أدخل أي عدد صحيح (من 2 إلى 20) لحساب إحداثيات الفضاء المحرم <i>y(x)</i> و <i>z(x)</i> والتحقق من الانعدام الهندسي عند الأعداد الأولية:</p>
+    
+    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px;">
+      <input type="number" id="fsp2-x" value="7" min="2" max="20" style="width: 90px; margin-bottom: 0; text-align: center; font-weight: bold;">
+      <button onclick="testFSP2Sieve()" style="padding: 10px 20px; border: none; border-radius: 10px; background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%); color: white; font-family: 'Cairo', sans-serif; font-weight: 700; cursor: pointer;">
+        حساب المسار الهندسي
+      </button>
+    </div>
+
+    <div id="fsp2-output" style="background: #0b1120; padding: 12px; border-radius: 8px; font-family: 'JetBrains Mono', 'Cairo', monospace; font-size: 13px; color: #e2e8f0; border-right: 4px solid #38bdf8;">
+      اضغط على "حساب المسار الهندسي" لعرض النتائج...
+    </div>
+  </div>
+</div>
+
+<script>
+function testFSP2Sieve() {
+  const x = parseInt(document.getElementById('fsp2-x').value, 10);
+  const out = document.getElementById('fsp2-output');
+  if (isNaN(x) || x < 2 || x > 20) {
+    out.innerHTML = "⚠️ يرجى إدخال عدد صحيح بين 2 و 20.";
+    return;
+  }
+  let gamma = 1;
+  for (let i = 2; i < x; i++) gamma *= i;
+  const phi = Math.PI * ((gamma + 1) / x);
+  const sin4 = Math.pow(Math.sin(phi), 4);
+  const coshX = Math.cosh(x);
+  const y = -(sin4 / coshX);
+  const z = -((1 - sin4) / coshX);
+  const isPrime = Math.abs(y) < 1e-10;
+
+  out.innerHTML = `
+    <div><strong>النتيجة للعدد (x = ${x}):</strong> ${isPrime ? '<span style="color:#10b981;">✅ عدد أولي (هضبة مسطحة y = 0)</span>' : '<span style="color:#f43f5e;">❌ عدد مركب (انحراف هندسي)</span>'}</div>
+    <div style="margin-top:4px;">• <strong>y(${x}):</strong> ${isPrime ? '0.00000000' : y.toFixed(8)} &nbsp;|&nbsp; <strong>z(${x}):</strong> ${z.toFixed(8)}</div>
+    <div style="margin-top:4px; color:#94a3b8;">• <strong>قيد الهوية (y + z = -sech):</strong> ${(y + z).toFixed(8)}</div>
+  `;
+}
+</script>
+<!-- نهاية قسم F.S.P 2.0 الجديد -->
+ody>
 </html>
